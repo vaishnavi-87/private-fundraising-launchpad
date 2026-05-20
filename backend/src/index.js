@@ -4,6 +4,7 @@ import express from 'express';
 import cors from 'cors';
 import connectDB from './config/db.js';
 import authRoutes from './routes/auth.routes.js';
+import projectsRoutes from './routes/projects.routes.js';
 
 const app = express();
 
@@ -16,6 +17,7 @@ connectDB();
 
 // API Routes Links
 app.use('/api/auth', authRoutes);
+app.use('/api/projects', projectsRoutes);
 
 // Base Test Route
 app.get('/', (req, res) => {
@@ -24,5 +26,5 @@ app.get('/', (req, res) => {
 
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
-  console.log(`🚀 Backend server running on port ${PORT}`);
+  console.log(`Backend server running on port ${PORT}`);
 });

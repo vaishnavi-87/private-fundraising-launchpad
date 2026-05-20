@@ -17,10 +17,10 @@ export function WalletProvider({ children }) {
         setAccount(accounts[0]);
         setIsConnected(true);
       } catch (error) {
-        console.error("User rejected wallet connection setup", error);
+        console.error("User rejected wallet connection", error);
       }
     } else {
-      alert("Please install MetaMask to interact with this secure application layer!");
+      alert("Please install MetaMask to interact with this application layer.");
     }
   };
 
